@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Safe by design – LeadClip</title>
   <link rel="icon" href="/assets/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css" />
 </head>
 <body>
@@ -32,7 +33,7 @@
     <ul>
       <li>It saves what is visible on the profile you're viewing: name, headline, current company, location and the profile link, plus the date.</li>
       <li>On Pro, it can also save an email address, phone number or website, <strong>only if you have opened that person's Contact info panel and LinkedIn is showing it to you</strong>. LeadClip never looks up, guesses or buys contact details.</li>
-      <li>Those details go <strong>straight from your browser to your own Google Sheet or Notion database</strong>. They are never sent to or stored on LeadClip's servers.</li>
+      <li>Those details go <strong>straight from your browser to your own Google Sheet, Notion database or HubSpot</strong>. Emails and phone numbers are never sent to HubSpot. They are never sent to or stored on LeadClip's servers.</li>
       <li>LeadClip's server only holds what it needs to run your account: your email, your plan and your monthly clip count. See the <a href="/privacy">Privacy Policy</a>.</li>
     </ul>
 
@@ -43,6 +44,7 @@
       <tr><td>Access linkedin.com</td><td>So the button works on LinkedIn profile pages. LeadClip does not read any other website.</td></tr>
       <tr><td>Sign in with Google (identity)</td><td>To create your account and, if you choose Google Sheets, create and add rows to the one sheet LeadClip makes for you. It cannot see your other files.</td></tr>
       <tr><td>Google Sheets and Notion APIs</td><td>To write each saved profile into your own sheet or Notion database.</td></tr>
+      <tr><td>HubSpot API (optional, Pro)</td><td>Only asked for when you click Connect HubSpot. Used to add or update a contact for each profile you clip.</td></tr>
       <tr><td>Storage</td><td>To remember your settings and the profile links you've saved on this computer. LeadClip also checks your own sheet or Notion database so it can warn you about duplicates.</td></tr>
       <tr><td>leadclip.vercel.app</td><td>To check your plan and monthly clip count.</td></tr>
     </table>
@@ -54,14 +56,14 @@
     <h2>5. You stay in control</h2>
     <ul>
       <li>Uninstall the extension to remove everything stored on your computer.</li>
-      <li>Revoke Google access at myaccount.google.com/permissions, or Notion access under Settings → Connections.</li>
+      <li>Revoke Google access at myaccount.google.com/permissions, Notion access under Settings → Connections, or HubSpot access in LeadClip's Settings (Disconnect).</li>
       <li>Email <a href="mailto:leadclipsupport@gmail.com">leadclipsupport@gmail.com</a> to delete your LeadClip account record.</li>
     </ul>
   </main>
 
   <footer>
     <div class="wrap">
-      <div>© 2026 LeadClip<div class="disclaimer">Not affiliated with LinkedIn, Google or Notion.</div></div>
+      <div>© 2026 LeadClip<div class="disclaimer">Not affiliated with LinkedIn, Google, Notion, HubSpot or Microsoft.</div></div>
       <div><a href="/">Home</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></div>
     </div>
   </footer>

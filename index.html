@@ -3,85 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LeadClip – Save LinkedIn profiles to Google Sheets or Notion in one click</title>
-  <meta name="description" content="LeadClip is a Chrome extension that saves the LinkedIn profile you're viewing to Google Sheets or Notion in one click. Free to start, set up in 30 seconds." />
+  <title>LeadClip – Save LinkedIn profiles to Google Sheets, Notion or HubSpot in one click</title>
+  <meta name="description" content="LeadClip is a Chrome extension that saves the LinkedIn profile you're viewing to Google Sheets, Notion or HubSpot in one click. Company, duplicate check and your own columns. Free to start." />
   <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css" />
-  <meta property="og:title" content="LeadClip – LinkedIn to Google Sheets or Notion in one click" />
-  <meta property="og:description" content="Stop copy-pasting LinkedIn profiles. Clip them straight into your sheet or Notion database." />
-  <meta property="og:image" content="/assets/logo.png" />
-  <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Do I need any technical setup?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Sign in with Google and LeadClip creates your Google Sheet automatically, or connect Notion and LeadClip creates the database with the right columns."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What does LeadClip save?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The details shown on the profile you're viewing: full name, first and last name, headline, current company, location and profile URL, plus the date you clipped it. You choose which columns to fill in Settings."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does LeadClip store my leads?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Clipped profiles go directly from your browser to your own Google Sheet or Notion database. See our Privacy Policy."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it scrape LinkedIn in bulk?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. LeadClip only reads the single profile you are viewing, when you click Clip Lead. It never runs in the background, sends messages or opens pages for you. How LeadClip stays safe."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can LeadClip find email addresses or phone numbers?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. LeadClip doesn't look up or guess contact details. Tools that do pull data from other databases, which costs more and adds risk. LeadClip saves what's on the profile you're viewing, straight to your own sheet. On Pro, if you open a profile's Contact info and LinkedIn shows you an email, phone or website, LeadClip can save that too."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why are there Full name, First name and Last name columns?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "First name lets you personalise messages (\"Hi Sarah\"), and separate first and last names import cleanly into CRMs like HubSpot, Salesforce and Dynamics 365, which need them split. Full name is there for easy reading. You can hide any column you don't need in your sheet."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How do I get my leads into Salesforce, Pipedrive or another CRM?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Export them from where LeadClip saves them, then use your CRM's import tool. In Google Sheets choose File → Download → Comma-separated values (.csv). In Notion open the database's ••• menu and choose Export → CSV. Salesforce, Pipedrive, HubSpot, Zoho, Dynamics 365 and most other CRMs can import that file, and LeadClip's separate First name, Last name and Company columns map straight onto their contact fields."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What happens after my 15 free clips?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Your free clips reset every month. If you need more, upgrade to Pro for unlimited clips. Cancel any time."
-   }
-  }
- ]
-}
-  </script>
+  <meta property="og:title" content="LeadClip – LinkedIn to Google Sheets, Notion or HubSpot in one click" />
+  <meta property="og:description" content="Stop copy-pasting LinkedIn profiles. Clip them straight into your sheet, Notion database or HubSpot." />
+  <meta property="og:image" content="https://leadclip.vercel.app/assets/demo-poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need any technical setup?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sign in with Google and LeadClip creates your Google Sheet automatically, or connect Notion and LeadClip creates the database with the right columns. On Pro you can connect HubSpot in Settings with one click."}}, {"@type": "Question", "name": "What does LeadClip save?", "acceptedAnswer": {"@type": "Answer", "text": "The details shown on the profile you're viewing: full name, first and last name, headline (job title), current company, location and profile URL, plus the date you clipped it. On Pro it can also save the email, phone or website shown in the person's Contact info. You choose which columns to fill in Settings."}}, {"@type": "Question", "name": "Does LeadClip store my leads?", "acceptedAnswer": {"@type": "Answer", "text": "No. Clipped profiles go directly from your browser to your own Google Sheet, Notion database or HubSpot. See our Privacy Policy."}}, {"@type": "Question", "name": "Does it scrape LinkedIn in bulk?", "acceptedAnswer": {"@type": "Answer", "text": "No. LeadClip only reads the single profile you are viewing, when you click Clip Lead. It never runs in the background, sends messages or opens pages for you. How LeadClip stays safe."}}, {"@type": "Question", "name": "Can LeadClip find email addresses or phone numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. LeadClip doesn't look up or guess contact details. Tools that do pull data from other databases, which costs more and adds risk. On Pro, if you open a profile's Contact info and LinkedIn shows you an email, phone or website, LeadClip can save that to your sheet or Notion."}}, {"@type": "Question", "name": "How does the duplicate check work?", "acceptedAnswer": {"@type": "Answer", "text": "Before you save, LeadClip checks your sheet or Notion database for that LinkedIn profile and warns you if it's already there, with an option to save again anyway. In HubSpot, clipping someone who's already a contact updates their record instead of creating a copy."}}, {"@type": "Question", "name": "Does LeadClip work with HubSpot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on Pro. Connect HubSpot in LeadClip's Settings and each clip becomes a HubSpot contact with name, job title, company, location, website and LinkedIn link. Emails and phone numbers are never sent to HubSpot. While LeadClip's HubSpot app is new, HubSpot shows a one-time notice that it hasn't been reviewed yet."}}, {"@type": "Question", "name": "Is Dynamics 365 supported?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet, but it's coming soon for Pro and founding members. If you'd like early access, email leadclipsupport@gmail.com."}}, {"@type": "Question", "name": "Why are there Full name, First name and Last name columns?", "acceptedAnswer": {"@type": "Answer", "text": "First name lets you personalise messages (\"Hi Sarah\"), and separate first and last names import cleanly into CRMs like HubSpot, Salesforce and Dynamics 365, which need them split. Full name is there for easy reading. You can turn off any column you don't need in Settings."}}, {"@type": "Question", "name": "How do I get my leads into Salesforce, Pipedrive or another CRM?", "acceptedAnswer": {"@type": "Answer", "text": "Export them from where LeadClip saves them, then use your CRM's import tool. In Google Sheets choose File → Download → Comma-separated values (.csv). In Notion open the database's ••• menu and choose Export → CSV. Salesforce, Pipedrive, Zoho, Dynamics 365 and most other CRMs can import that file, and LeadClip's separate First name, Last name and Company columns map straight onto their contact fields."}}, {"@type": "Question", "name": "What happens after my 15 free clips?", "acceptedAnswer": {"@type": "Answer", "text": "Your free clips reset every month. If you need more, upgrade to Pro for unlimited clips. Cancel any time."}}]}</script>
 </head>
 <body>
 
@@ -90,6 +23,7 @@
       <a class="brand" href="/"><img src="/assets/logo.png" alt="" />LeadClip</a>
       <nav class="nav-links">
         <a href="#how">How it works</a>
+        <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a class="btn small" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener">Add to Chrome</a>
@@ -99,68 +33,80 @@
 
   <section class="hero">
     <div class="wrap">
-      <div>
-        <span class="eyebrow">For recruiters, sales and freelancers</span>
-        <h1>Stop copy-pasting LinkedIn profiles.</h1>
-        <p class="lead">LeadClip saves the profile you're looking at straight into Google Sheets or Notion: name, headline, location and link, in one click.</p>
-        <div class="cta-row" id="install">
-          <!-- Replace href with your Chrome Web Store link once approved -->
-          <a class="btn" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener" id="store-link">Add to Chrome – it's free</a>
-          <a class="btn ghost" href="#how">See how it works</a>
-        </div>
-        <p class="cta-note">15 free clips every month · No credit card · Set up in 30 seconds</p>
+      <a class="pill" href="#features"><span>New</span> HubSpot export, duplicate check and company column →</a>
+      <h1>Stop copy-pasting<br /><span class="grad">LinkedIn profiles.</span></h1>
+      <p class="lead">LeadClip saves the profile you're viewing to Google Sheets, Notion or HubSpot in one click: name, job title, company, location and link.</p>
+      <div class="cta-row">
+        <a class="btn big" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener">Add to Chrome – it's free</a>
+        <a class="btn ghost big" href="#how">See how it works</a>
       </div>
-      <div class="hero-art"><img src="/assets/logo.png" alt="LeadClip logo" /></div>
-    </div>
-  </section>
+      <p class="cta-note">15 free clips every month · No credit card · Set up in 30 seconds</p>
 
-  <section class="demo-section">
-    <div class="wrap">
-      <video class="demo-video" src="/assets/demo.mp4" poster="/assets/demo-poster.jpg" autoplay muted loop playsinline aria-label="LeadClip demo: clipping a LinkedIn profile to Google Sheets and Notion"></video>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span>linkedin.com/in/…</span></div>
+        <video src="/assets/demo.mp4" poster="/assets/demo-poster.jpg" autoplay muted loop playsinline aria-label="LeadClip demo: clipping a LinkedIn profile to Google Sheets and Notion"></video>
+      </div>
+
+      <div class="works">
+        <span class="works-label">Saves to</span>
+        <span class="dest">📊 Google Sheets</span>
+        <span class="dest">📝 Notion</span>
+        <span class="dest">🟠 HubSpot <em>Pro</em></span>
+        <span class="dest soon">🔷 Dynamics 365 <em>Coming soon</em></span>
+      </div>
     </div>
   </section>
 
   <section id="how">
     <div class="wrap">
+      <span class="kicker">How it works</span>
       <h2>Set up in 30 seconds</h2>
       <p class="sub">No API keys, no scripts, no spreadsheets to build. LeadClip does the setup for you.</p>
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Install &amp; sign in</h3><p>Add LeadClip to Chrome and sign in with Google. That's your free account.</p></div>
-        <div class="step"><div class="num">2</div><h3>Pick a destination</h3><p>Choose Google Sheets and we create your leads sheet, or connect Notion and we create the database.</p></div>
+        <div class="step"><div class="num">2</div><h3>Pick a destination</h3><p>Choose Google Sheets and we create your leads sheet, connect Notion and we create the database, or connect HubSpot on Pro.</p></div>
         <div class="step"><div class="num">3</div><h3>Clip</h3><p>Open any LinkedIn profile, click <strong>Clip Lead</strong>, and it's saved. Done.</p></div>
       </div>
-      <video class="demo-video" style="margin-top:32px" src="/assets/setup.mp4" poster="/assets/setup-poster.jpg" autoplay muted loop playsinline aria-label="LeadClip setup: sign in with Google, pick Google Sheets, clip a profile"></video>
     </div>
   </section>
 
-  <section class="alt">
+  <section id="features" class="alt">
     <div class="wrap">
+      <span class="kicker">Features</span>
       <h2>Built to save you hours</h2>
       <p class="sub">The boring part of prospecting and sourcing, handled.</p>
-      <div class="features">
-        <div class="feature"><div class="ico">⚡</div><div><h3>One click, no tab switching</h3><p>Clip without leaving LinkedIn. Your list builds itself as you browse.</p></div></div>
-        <div class="feature"><div class="ico">📊</div><div><h3>Google Sheets or Notion</h3><p>Use the tool your team already lives in. Switch any time.</p></div></div>
-        <div class="feature"><div class="ico">🔒</div><div><h3>Your data stays yours</h3><p>Profiles go straight from your browser to your own sheet or Notion. We don't keep a copy.</p></div></div>
-        <div class="feature"><div class="ico">🎯</div><div><h3>Clean, consistent rows</h3><p>Name, first and last name, headline, location, profile link and date, every time.</p></div></div>
+      <div class="grid3">
+        <div class="card"><div class="ico">⚡</div><h3>One click, no tab switching</h3><p>Clip without leaving LinkedIn. Your list builds itself as you browse.</p></div>
+        <div class="card"><div class="ico">🏢</div><h3>Company, filled in for you</h3><p>Name, first and last name, job title, company, location, profile link and date, every time.</p></div>
+        <div class="card"><div class="ico">🔁</div><h3>Duplicate check</h3><p>LeadClip warns you before you save someone who's already in your sheet or Notion. In HubSpot it updates the contact instead.</p></div>
+        <div class="card"><div class="ico">☑️</div><h3>Choose your columns</h3><p>Untick what you don't need. LeadClip matches columns by name, so you can reorder your sheet freely.</p></div>
+        <div class="card"><div class="ico">📇</div><h3>Contact info <span class="badge">Pro</span></h3><p>Open someone's Contact info and LeadClip saves the email, phone or website LinkedIn shows you. Never looked up or guessed.</p></div>
+        <div class="card"><div class="ico">🟠</div><h3>HubSpot export <span class="badge">Pro</span></h3><p>Each clip becomes a HubSpot contact with job title, company, location and LinkedIn link. Re-clip to update it.</p></div>
+      </div>
+      <div class="roadmap">
+        <span class="soon-tag">Coming soon</span>
+        <strong>Dynamics 365.</strong> Send clipped profiles straight to Microsoft Dynamics 365 as leads. <a href="mailto:leadclipsupport@gmail.com?subject=Dynamics%20365%20early%20access">Ask for early access</a>
       </div>
     </div>
   </section>
 
   <section id="safe">
     <div class="wrap">
-      <h2>Safe by design</h2>
-      <p class="sub">Built for people who don't want to risk their LinkedIn account.</p>
-      <div class="features">
-        <div class="feature"><div class="ico">👆</div><div><h3>One click, one profile</h3><p>LeadClip only reads the profile you're looking at, and only when you click. No bulk scraping.</p></div></div>
-        <div class="feature"><div class="ico">🤖</div><div><h3>No bots, no background activity</h3><p>It never opens pages, scrolls search results or sends messages for you.</p></div></div>
-        <div class="feature"><div class="ico">🗄️</div><div><h3>Your leads aren't stored by us</h3><p>Profiles go straight to your own Google Sheet or Notion. Our server only knows your email and plan.</p></div></div>
-        <div class="feature"><div class="ico">🔑</div><div><h3>Minimal permissions</h3><p>Google access is limited to the one sheet LeadClip creates. <a href="/safety">See every permission explained</a>.</p></div></div>
+      <span class="kicker">Safe by design</span>
+      <h2>Built for people who value their LinkedIn account</h2>
+      <p class="sub">LeadClip works like a careful copy-and-paste, not a scraper.</p>
+      <div class="grid2">
+        <div class="card row"><div class="ico">👆</div><div><h3>One click, one profile</h3><p>LeadClip only reads the profile you're looking at, and only when you click. No bulk scraping.</p></div></div>
+        <div class="card row"><div class="ico">🤖</div><div><h3>No bots, no background activity</h3><p>It never opens pages, scrolls search results or sends messages for you.</p></div></div>
+        <div class="card row"><div class="ico">🗄️</div><div><h3>Your leads aren't stored by us</h3><p>Profiles go straight to your own Google Sheet, Notion or HubSpot. Our server only knows your email and plan.</p></div></div>
+        <div class="card row"><div class="ico">🔑</div><div><h3>Minimal permissions</h3><p>Google access is limited to the one sheet LeadClip creates. <a href="/safety">See every permission explained</a>.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section id="pricing">
+  <section id="pricing" class="alt">
     <div class="wrap">
+      <span class="kicker">Pricing</span>
       <h2>Simple pricing</h2>
       <p class="sub">Start free. Upgrade when LeadClip becomes part of your day.</p>
       <div class="plans">
@@ -171,7 +117,8 @@
           <ul>
             <li>15 clips every month</li>
             <li>Google Sheets or Notion</li>
-            <li>One-click setup</li>
+            <li>Company column &amp; duplicate check</li>
+            <li>Choose your columns</li>
           </ul>
           <a class="btn ghost" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener">Get started</a>
         </div>
@@ -182,9 +129,10 @@
           <div class="per">or <span data-p="yearly">£48</span>/year (<span data-p="yearlySave">save 33%</span>)</div>
           <ul>
             <li>Unlimited clips</li>
-            <li>Google Sheets and Notion</li>
+            <li>Save visible contact info</li>
+            <li>HubSpot export</li>
+            <li>Dynamics 365 when it launches</li>
             <li>Priority support</li>
-            <li>New features first</li>
           </ul>
           <a class="btn" href="/upgrade">Go Pro</a>
         </div>
@@ -193,8 +141,8 @@
           <div class="price"><span data-p="founding">£39</span><small> once</small></div>
           <div class="per" id="foundingLeft">limited to the first 50 founders</div>
           <ul>
-            <li>Everything in Pro</li>
-            <li>Lifetime access, no subscription</li>
+            <li>Everything in Pro, for life</li>
+            <li>No subscription</li>
             <li>Help shape the roadmap</li>
           </ul>
           <a class="btn ghost" href="/upgrade">Become a founder</a>
@@ -203,29 +151,41 @@
     </div>
   </section>
 
-  <section id="faq" class="alt">
+  <section id="faq">
     <div class="wrap">
+      <span class="kicker">FAQ</span>
       <h2>Questions</h2>
       <div class="faq">
-        <details><summary>Do I need any technical setup?</summary><p>No. Sign in with Google and LeadClip creates your Google Sheet automatically, or connect Notion and LeadClip creates the database with the right columns.</p></details>
-        <details><summary>What does LeadClip save?</summary><p>The details shown on the profile you're viewing: full name, first and last name, headline, current company, location and profile URL, plus the date you clipped it. You choose which columns to fill in Settings.</p></details>
-        <details><summary>Does LeadClip store my leads?</summary><p>No. Clipped profiles go directly from your browser to your own Google Sheet or Notion database. See our <a href="/privacy">Privacy Policy</a>.</p></details>
+        <details><summary>Do I need any technical setup?</summary><p>No. Sign in with Google and LeadClip creates your Google Sheet automatically, or connect Notion and LeadClip creates the database with the right columns. On Pro you can connect HubSpot in Settings with one click.</p></details>
+        <details><summary>What does LeadClip save?</summary><p>The details shown on the profile you're viewing: full name, first and last name, headline (job title), current company, location and profile URL, plus the date you clipped it. On Pro it can also save the email, phone or website shown in the person's Contact info. You choose which columns to fill in Settings.</p></details>
+        <details><summary>Does LeadClip store my leads?</summary><p>No. Clipped profiles go directly from your browser to your own Google Sheet, Notion database or HubSpot. See our <a href="/privacy">Privacy Policy</a>.</p></details>
         <details><summary>Does it scrape LinkedIn in bulk?</summary><p>No. LeadClip only reads the single profile you are viewing, when you click Clip Lead. It never runs in the background, sends messages or opens pages for you. <a href="/safety">How LeadClip stays safe</a>.</p></details>
-        <details><summary>Can LeadClip find email addresses or phone numbers?</summary><p>No. LeadClip doesn't look up or guess contact details. Tools that do pull data from other databases, which costs more and adds risk. LeadClip saves what's on the profile you're viewing, straight to your own sheet. On Pro, if you open a profile's Contact info and LinkedIn shows you an email, phone or website, LeadClip can save that too.</p></details>
-        <details><summary>Why are there Full name, First name and Last name columns?</summary><p>First name lets you personalise messages ("Hi Sarah"), and separate first and last names import cleanly into CRMs like HubSpot, Salesforce and Dynamics 365, which need them split. Full name is there for easy reading. You can hide any column you don't need in your sheet.</p></details>
-        <details><summary>How do I get my leads into Salesforce, Pipedrive or another CRM?</summary><p>Export them from where LeadClip saves them, then use your CRM's import tool. In Google Sheets choose <em>File → Download → Comma-separated values (.csv)</em>. In Notion open the database's <em>•••</em> menu and choose <em>Export → CSV</em>. Salesforce, Pipedrive, HubSpot, Zoho, Dynamics 365 and most other CRMs can import that file, and LeadClip's separate First name, Last name and Company columns map straight onto their contact fields.</p></details>
+        <details><summary>Can LeadClip find email addresses or phone numbers?</summary><p>No. LeadClip doesn't look up or guess contact details. Tools that do pull data from other databases, which costs more and adds risk. On Pro, if you open a profile's Contact info and LinkedIn shows you an email, phone or website, LeadClip can save that to your sheet or Notion.</p></details>
+        <details><summary>How does the duplicate check work?</summary><p>Before you save, LeadClip checks your sheet or Notion database for that LinkedIn profile and warns you if it's already there, with an option to save again anyway. In HubSpot, clipping someone who's already a contact updates their record instead of creating a copy.</p></details>
+        <details><summary>Does LeadClip work with HubSpot?</summary><p>Yes, on Pro. Connect HubSpot in LeadClip's Settings and each clip becomes a HubSpot contact with name, job title, company, location, website and LinkedIn link. Emails and phone numbers are never sent to HubSpot. While LeadClip's HubSpot app is new, HubSpot shows a one-time notice that it hasn't been reviewed yet.</p></details>
+        <details><summary>Is Dynamics 365 supported?</summary><p>Not yet, but it's coming soon for Pro and founding members. If you'd like early access, email <a href="mailto:leadclipsupport@gmail.com?subject=Dynamics%20365%20early%20access">leadclipsupport@gmail.com</a>.</p></details>
+        <details><summary>Why are there Full name, First name and Last name columns?</summary><p>First name lets you personalise messages ("Hi Sarah"), and separate first and last names import cleanly into CRMs like HubSpot, Salesforce and Dynamics 365, which need them split. Full name is there for easy reading. You can turn off any column you don't need in Settings.</p></details>
+        <details><summary>How do I get my leads into Salesforce, Pipedrive or another CRM?</summary><p>Export them from where LeadClip saves them, then use your CRM's import tool. In Google Sheets choose <em>File → Download → Comma-separated values (.csv)</em>. In Notion open the database's <em>•••</em> menu and choose <em>Export → CSV</em>. Salesforce, Pipedrive, Zoho, Dynamics 365 and most other CRMs can import that file, and LeadClip's separate First name, Last name and Company columns map straight onto their contact fields.</p></details>
         <details><summary>What happens after my 15 free clips?</summary><p>Your free clips reset every month. If you need more, upgrade to Pro for unlimited clips. Cancel any time.</p></details>
       </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Your next lead is one click away.</h2>
+      <p>Free forever for 15 clips a month. Upgrade any time.</p>
+      <a class="btn big light" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener">Add to Chrome – it's free</a>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
       <div>
-        © <span id="yr">2026</span> LeadClip
-        <div class="disclaimer">LeadClip is an independent product and is not affiliated with, endorsed by or sponsored by LinkedIn, Google or Notion.</div>
+        <a class="brand small" href="/"><img src="/assets/logo.png" alt="" />LeadClip</a>
+        <div class="disclaimer">© <span id="yr">2026</span> LeadClip. An independent product, not affiliated with, endorsed by or sponsored by LinkedIn, Google, Notion, HubSpot or Microsoft.</div>
       </div>
-      <div>
+      <div class="foot-links">
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
         <a href="/refunds">Refunds</a>
@@ -237,14 +197,18 @@
 
   <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
+
   fetch("/api/account?action=config").then((r) => r.json()).then((cfg) => {
     let currency = cfg.currency;
     try { const s = localStorage.getItem("lc_currency"); if (s && cfg.currencies.includes(s)) currency = s; } catch (e) {}
     const d = cfg.display && cfg.display[currency];
     if (d) document.querySelectorAll("[data-p]").forEach((el) => { if (d[el.dataset.p]) el.textContent = d[el.dataset.p]; });
     const fl = document.getElementById("foundingLeft");
-    if (fl && cfg.foundingLimit) fl.textContent = cfg.foundingLeft > 0
-      ? `only ${cfg.foundingLeft} of ${cfg.foundingLimit} places left` : "sold out";
+    if (fl && cfg.foundingLimit) {
+      fl.textContent = cfg.foundingLeft <= 0 ? "sold out"
+        : cfg.foundingLeft >= cfg.foundingLimit ? `limited to the first ${cfg.foundingLimit} founders`
+        : `only ${cfg.foundingLeft} of ${cfg.foundingLimit} places left`;
+    }
   }).catch(() => {});
   </script>
 </body>

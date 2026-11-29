@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Upgrade – LeadClip</title>
   <link rel="icon" href="/assets/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css" />
   <style>
     .acct { max-width: 520px; margin: 0 auto 36px; text-align: center; }
@@ -28,7 +29,7 @@
     <div class="wrap">
       <div id="choose">
         <h2>Upgrade LeadClip</h2>
-        <p class="sub">Unlimited clips to Google Sheets and Notion. Secure card checkout.</p>
+        <p class="sub">Unlimited clips, contact info and HubSpot export. Secure card checkout.</p>
 
         <div class="acct">
           <div id="acctKnown" class="hidden">Upgrading the LeadClip account <span class="who" id="acctEmail"></span></div>
@@ -43,7 +44,7 @@
             <h3>Pro Monthly</h3>
             <div class="price"><span data-p="monthly">£6</span><small>/month</small></div>
             <div class="per">cancel any time</div>
-            <ul><li>Unlimited clips</li><li>Google Sheets and Notion</li><li>Priority support</li></ul>
+            <ul><li>Unlimited clips</li><li>Save visible contact info</li><li>HubSpot export</li><li>Dynamics 365 when it launches</li><li>Priority support</li></ul>
             <button class="btn ghost" data-plan="monthly">Choose monthly</button>
           </div>
           <div class="plan featured">
@@ -51,14 +52,14 @@
             <h3>Pro Yearly</h3>
             <div class="price"><span data-p="yearly">£48</span><small>/year</small></div>
             <div class="per"><span data-p="yearlyMonthly">£4 a month</span>, <span data-p="yearlySave">save 33%</span></div>
-            <ul><li>Unlimited clips</li><li>Google Sheets and Notion</li><li>Priority support</li></ul>
+            <ul><li>Unlimited clips</li><li>Save visible contact info</li><li>HubSpot export</li><li>Dynamics 365 when it launches</li><li>Priority support</li></ul>
             <button class="btn" data-plan="yearly">Choose yearly</button>
           </div>
           <div class="plan" id="foundingCard">
             <h3>Founding member</h3>
             <div class="price"><span data-p="founding">£39</span><small> once</small></div>
             <div class="per" id="foundingLeft">limited to the first 50 founders</div>
-            <ul><li>Everything in Pro</li><li>Lifetime access, no subscription</li><li>Help shape the roadmap</li></ul>
+            <ul><li>Everything in Pro, for life</li><li>No subscription</li><li>Help shape the roadmap</li></ul>
             <button class="btn ghost" data-plan="founding">Become a founder</button>
           </div>
         </div>
@@ -119,7 +120,9 @@
     $("foundingLeft").textContent = "sold out";
     $("foundingCard").querySelector("button").disabled = true;
   } else {
-    $("foundingLeft").textContent = `only ${cfg.foundingLeft} of ${cfg.foundingLimit} places left`;
+    $("foundingLeft").textContent = cfg.foundingLeft >= cfg.foundingLimit
+      ? `limited to the first ${cfg.foundingLimit} founders`
+      : `only ${cfg.foundingLeft} of ${cfg.foundingLimit} places left`;
   }
 
   document.querySelectorAll("[data-plan]").forEach((btn) => {
