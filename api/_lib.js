@@ -171,7 +171,7 @@ async function paddle(path, method = "GET", body) {
 
 function cors(req, res) {
   const origin = req.headers.origin || "";
-  const allowed = [EXTENSION_ORIGIN, "https://leadclip.vercel.app"];
+  const allowed = [EXTENSION_ORIGIN, "https://leadclip.app", "https://leadclip.vercel.app"];
   if (allowed.includes(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");

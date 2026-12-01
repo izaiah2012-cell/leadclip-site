@@ -1,3 +1,16 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path((?!api/|api$|hubspot-connected).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "leadclip.vercel.app"
+        }
+      ],
+      "destination": "https://leadclip.app/:path",
+      "permanent": true
+    }
+  ]
 }

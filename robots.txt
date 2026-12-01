@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /hubspot-connected
 
-Sitemap: https://leadclip.vercel.app/sitemap.xml
+Sitemap: https://leadclip.app/sitemap.xml

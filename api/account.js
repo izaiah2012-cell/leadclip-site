@@ -5,7 +5,7 @@
 //   POST /api/account?action=use        -> count one clip, or refuse at the free limit
 //   POST /api/account?action=portal     -> Stripe "manage subscription" link
 const L = require("./_lib");
-const SITE = "https://leadclip.vercel.app";
+const SITE = "https://leadclip.app";
 
 function readJson(req) {
   if (req.body && typeof req.body === "object") return Promise.resolve(req.body);
