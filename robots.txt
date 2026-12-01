@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /hubspot-connected
+
+Sitemap: https://leadclip.vercel.app/sitemap.xml
