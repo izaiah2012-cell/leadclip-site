@@ -17,6 +17,7 @@
   <meta property="og:image" content="https://leadclip.vercel.app/assets/demo-poster.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need any technical setup?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sign in with Google and LeadClip creates your Google Sheet automatically, or connect Notion and LeadClip creates the database with the right columns. On Pro you can connect HubSpot in Settings with one click."}}, {"@type": "Question", "name": "What does LeadClip save?", "acceptedAnswer": {"@type": "Answer", "text": "The details shown on the profile you're viewing: full name, first and last name, headline (job title), current company, location and profile URL, plus the date you clipped it. On Pro it can also save the email, phone or website shown in the person's Contact info. You choose which columns to fill in Settings."}}, {"@type": "Question", "name": "Does LeadClip store my leads?", "acceptedAnswer": {"@type": "Answer", "text": "No. Clipped profiles go directly from your browser to your own Google Sheet, Notion database or HubSpot. See our Privacy Policy."}}, {"@type": "Question", "name": "Does it scrape LinkedIn in bulk?", "acceptedAnswer": {"@type": "Answer", "text": "No. LeadClip only reads the single profile you are viewing, when you click Clip Lead. It never runs in the background, sends messages or opens pages for you. How LeadClip stays safe."}}, {"@type": "Question", "name": "Can LeadClip find email addresses or phone numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. LeadClip doesn't look up or guess contact details. Tools that do pull data from other databases, which costs more and adds risk. On Pro, if you open a profile's Contact info and LinkedIn shows you an email, phone or website, LeadClip can save that to your sheet or Notion."}}, {"@type": "Question", "name": "How does the duplicate check work?", "acceptedAnswer": {"@type": "Answer", "text": "Before you save, LeadClip checks your sheet or Notion database for that LinkedIn profile and warns you if it's already there, with an option to save again anyway. In HubSpot, clipping someone who's already a contact updates their record instead of creating a copy."}}, {"@type": "Question", "name": "Does LeadClip work with HubSpot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on Pro. Connect HubSpot in LeadClip's Settings and each clip becomes a HubSpot contact with name, job title, company, location, website and LinkedIn link. Emails and phone numbers are never sent to HubSpot. While LeadClip's HubSpot app is new, HubSpot shows a one-time notice that it hasn't been reviewed yet."}}, {"@type": "Question", "name": "Is Dynamics 365 supported?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet, but it's coming soon for Pro and founding members. If you'd like early access, email leadclipsupport@gmail.com."}}, {"@type": "Question", "name": "Why are there Full name, First name and Last name columns?", "acceptedAnswer": {"@type": "Answer", "text": "First name lets you personalise messages (\"Hi Sarah\"), and separate first and last names import cleanly into CRMs like HubSpot, Salesforce and Dynamics 365, which need them split. Full name is there for easy reading. You can turn off any column you don't need in Settings."}}, {"@type": "Question", "name": "How do I get my leads into Salesforce, Pipedrive or another CRM?", "acceptedAnswer": {"@type": "Answer", "text": "Export them from where LeadClip saves them, then use your CRM's import tool (see our guide to getting LinkedIn profiles into Google Sheets). In Google Sheets choose File → Download → Comma-separated values (.csv). In Notion open the database's ••• menu and choose Export → CSV. Salesforce, Pipedrive, Zoho, Dynamics 365 and most other CRMs can import that file, and LeadClip's separate First name, Last name and Company columns map straight onto their contact fields."}}, {"@type": "Question", "name": "What happens after my 15 free clips?", "acceptedAnswer": {"@type": "Answer", "text": "Your free clips reset every month. If you need more, upgrade to Pro for unlimited clips. Cancel any time."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LeadClip", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Browser extension", "operatingSystem": "Chrome", "url": "https://leadclip.vercel.app/", "downloadUrl": "https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem", "image": "https://leadclip.vercel.app/assets/demo-poster.jpg", "description": "Chrome extension that saves the LinkedIn profile you're viewing to Google Sheets, Notion or HubSpot in one click, with company column, duplicate check and your own choice of columns.", "featureList": ["Save LinkedIn profiles to Google Sheets", "Save LinkedIn profiles to Notion", "HubSpot export (Pro)", "Duplicate check", "Choose your columns", "Save visible contact info (Pro)"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "15 clips every month"}, {"@type": "Offer", "name": "Pro monthly", "price": "7", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro yearly", "price": "59", "priceCurrency": "USD"}], "publisher": {"@type": "Organization", "name": "LeadClip", "url": "https://leadclip.vercel.app/", "logo": "https://leadclip.vercel.app/assets/logo.png", "email": "leadclipsupport@gmail.com"}}</script>
 </head>
 <body>
 
@@ -178,6 +179,17 @@
       <h2>Your next lead is one click away.</h2>
       <p>Free forever for 15 clips a month. Upgrade any time.</p>
       <a class="btn big light" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener">Add to Chrome – it's free</a>
+
+      <form class="updates" id="updatesForm" novalidate>
+        <p class="updates-title">Not ready to install? Get product updates instead.</p>
+        <div class="updates-row">
+          <input type="email" id="updEmail" placeholder="you@company.com" autocomplete="email" required aria-label="Email address" />
+          <input type="text" name="website" id="updHp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+          <button class="btn" type="submit" id="updBtn">Keep me posted</button>
+        </div>
+        <label class="updates-consent"><input type="checkbox" id="updConsent" /> Email me occasional LeadClip product updates. Unsubscribe any time. <a href="/privacy#updates">Privacy</a></label>
+        <p class="updates-msg" id="updMsg" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -200,6 +212,23 @@
 
   <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
+
+  document.getElementById("updatesForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("updMsg"), btn = document.getElementById("updBtn");
+    const email = document.getElementById("updEmail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please enter a valid email address."; return; }
+    if (!document.getElementById("updConsent").checked) { msg.textContent = "Please tick the box to agree to updates."; return; }
+    btn.disabled = true; msg.textContent = "Saving…";
+    const src = new URLSearchParams(location.search).get("ref") || (document.referrer.includes("producthunt") ? "producthunt" : "website");
+    try {
+      const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, consent: true, source: src, website: document.getElementById("updHp").value }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) { msg.textContent = d.already ? "You're already on the list. Thanks!" : "Thanks! You'll hear about new features first."; document.getElementById("updEmail").value = ""; }
+      else { msg.textContent = d.error || "Something went wrong. Please try again."; btn.disabled = false; }
+    } catch (err) { msg.textContent = "Something went wrong. Please try again."; btn.disabled = false; }
+  });
 
   fetch("/api/account?action=config").then((r) => r.json()).then((cfg) => {
     let currency = cfg.currency;
