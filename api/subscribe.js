@@ -14,6 +14,11 @@ module.exports = async function handler(req, res) {
   cors(req, res);
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method === "GET") {
+    // Only the number of subscribers, never the addresses
+    try { return res.status(200).json({ count: Number(await redis("SCARD", "updates:subscribers")) || 0 }); }
+    catch { return res.status(500).json({ error: "Unavailable." }); }
+  }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed." });
 
   let body = req.body;
