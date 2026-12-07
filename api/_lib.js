@@ -2,7 +2,9 @@
 
 const FREE_LIMIT = 15;
 const FOUNDING_LIMIT = 50;
-const EXTENSION_ORIGIN = "chrome-extension://dcmobmfcanclieokkkffndnefjagmhem";
+// Chrome Web Store ID first, then the Microsoft Edge Add-ons ID (Edge store installs get their own ID)
+const EXTENSION_IDS = ["dcmobmfcanclieokkkffndnefjagmhem", "gicamhelmbggmmdajohgimdbicnhleff"];
+const EXTENSION_ORIGINS = EXTENSION_IDS.map((id) => `chrome-extension://${id}`);
 
 // Paddle sandbox prices (kept for reference, no longer used)
 const PRICES = {
@@ -171,7 +173,7 @@ async function paddle(path, method = "GET", body) {
 
 function cors(req, res) {
   const origin = req.headers.origin || "";
-  const allowed = [EXTENSION_ORIGIN, "https://leadclip.app", "https://leadclip.vercel.app"];
+  const allowed = [...EXTENSION_ORIGINS, "https://leadclip.app", "https://leadclip.vercel.app"];
   if (allowed.includes(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
@@ -180,5 +182,5 @@ function cors(req, res) {
 
 module.exports = {
   FREE_LIMIT, FOUNDING_LIMIT, PRICES, STRIPE_PRICES, STRIPE_LIVE, CURRENCIES, DISPLAY, priceFor, stripe, redis, getUser, setUser, isPro,
-  usageKey, verifyGoogle, paddle, cors
+  usageKey, verifyGoogle, paddle, cors, EXTENSION_IDS
 };

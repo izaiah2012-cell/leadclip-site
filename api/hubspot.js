@@ -5,7 +5,7 @@
 // Needs Vercel Environment Variables: HUBSPOT_CLIENT_ID, HUBSPOT_CLIENT_SECRET
 // The secret never leaves this server; the extension only ever sees access and refresh tokens.
 
-const EXTENSION_ID = "dcmobmfcanclieokkkffndnefjagmhem";
+const { EXTENSION_IDS } = require("./_lib");
 // HubSpot sends people back to this page on the LeadClip site, which hands the code to the extension
 const REDIRECT_URI = "https://leadclip.vercel.app/hubspot-connected";
 const SCOPES = [
@@ -16,8 +16,11 @@ const SCOPES = [
   "crm.schemas.contacts.write"
 ];
 
-function setCors(res) {
-  res.setHeader("Access-Control-Allow-Origin", `chrome-extension://${EXTENSION_ID}`);
+function setCors(req, res) {
+  const origin = (req && req.headers && req.headers.origin) || "";
+  const allowed = EXTENSION_IDS.map((id) => `chrome-extension://${id}`);
+  res.setHeader("Access-Control-Allow-Origin", allowed.includes(origin) ? origin : allowed[0]);
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");
@@ -57,7 +60,7 @@ async function tokenInfo(accessToken) {
 }
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
 
   const clientId = process.env.HUBSPOT_CLIENT_ID;

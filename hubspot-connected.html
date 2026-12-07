@@ -24,7 +24,7 @@
 
   <script>
     (function () {
-      var EXTENSION_ID = "dcmobmfcanclieokkkffndnefjagmhem";
+      var EXTENSION_IDS = ["dcmobmfcanclieokkkffndnefjagmhem", "gicamhelmbggmmdajohgimdbicnhleff"];
       var q = new URLSearchParams(location.search);
       var code = q.get("code"), state = q.get("state"), error = q.get("error");
       // Take the one-time code out of the address bar straight away
@@ -40,22 +40,32 @@
         return;
       }
       if (!window.chrome || !chrome.runtime || !chrome.runtime.sendMessage) {
-        show("Open this in Chrome", "Please connect HubSpot from LeadClip's Settings in Chrome, with the LeadClip extension installed.");
+        show("Open this in Chrome or Edge", "Please connect HubSpot from LeadClip's Settings in Chrome or Edge, with the LeadClip extension installed.");
         return;
       }
-      try {
-        chrome.runtime.sendMessage(EXTENSION_ID, { type: "HUBSPOT_CODE", code: code, state: state }, function (res) {
-          if (chrome.runtime.lastError || !res) {
-            show("Couldn't reach LeadClip", "Make sure the LeadClip extension is installed and switched on, then click Connect HubSpot in its Settings again.");
-          } else if (res.ok) {
-            show("HubSpot connected ✓", "New clips will go to HubSpot. You can close this tab.");
-          } else {
-            show("HubSpot wasn't connected", (res.error || "Something went wrong.") + " Please try again from LeadClip's Settings.");
-          }
-        });
-      } catch (e) {
-        show("Couldn't reach LeadClip", "Make sure the LeadClip extension is installed and switched on, then try again.");
+      // Chrome Web Store install first, then the Microsoft Edge Add-ons install
+      var ids = EXTENSION_IDS.slice();
+      function tryNext() {
+        var id = ids.shift();
+        if (!id) {
+          show("Couldn't reach LeadClip", "Make sure the LeadClip extension is installed and switched on, then click Connect HubSpot in its Settings again.");
+          return;
+        }
+        try {
+          chrome.runtime.sendMessage(id, { type: "HUBSPOT_CODE", code: code, state: state }, function (res) {
+            if (chrome.runtime.lastError || !res) {
+              tryNext();
+            } else if (res.ok) {
+              show("HubSpot connected \u2713", "New clips will go to HubSpot. You can close this tab.");
+            } else {
+              show("HubSpot wasn't connected", (res.error || "Something went wrong.") + " Please try again from LeadClip's Settings.");
+            }
+          });
+        } catch (e) {
+          tryNext();
+        }
       }
+      tryNext();
     })();
   </script>
 </body>
