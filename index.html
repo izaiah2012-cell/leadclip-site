@@ -22,6 +22,12 @@
 </head>
 <body>
 
+  <!-- Product Hunt launch week: shown from 9 Dec 08:01 UK until the PRODUCTHUNT code ends (16 Dec) -->
+  <div id="ph-banner" hidden style="background:linear-gradient(90deg,#ff6154,#ff8a4c);color:#fff;text-align:center;padding:10px 16px;font-size:15px;line-height:1.4">
+    🚀 We're live on Product Hunt! Launch week: <strong>30% off Pro for 12 months</strong> with code <strong>PRODUCTHUNT</strong> (until 16 Dec).
+    <a href="https://www.producthunt.com/posts/leadclip?utm_source=leadclip&amp;utm_medium=banner" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-weight:600;margin-left:6px">See LeadClip on Product Hunt →</a>
+  </div>
+
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/logo.png" alt="" />LeadClip</a>
@@ -45,6 +51,7 @@
         <a class="btn ghost big" href="#how">See how it works</a>
       </div>
       <p class="cta-note">Works in Chrome and Edge · 15 free clips every month · No credit card · Set up in 30 seconds</p>
+      <p id="ph-badge" hidden style="margin-top:14px"><a href="https://www.producthunt.com/posts/leadclip?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_source=badge-leadclip" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1347726&amp;theme=light" alt="LeadClip on Product Hunt" width="250" height="54" style="width:250px;height:54px" /></a></p>
 
       <div class="browser">
         <div class="browser-bar"><i></i><i></i><i></i><span>linkedin.com/in/…</span></div>
@@ -243,6 +250,17 @@
         : `only ${cfg.foundingLeft} of ${cfg.foundingLimit} places left`;
     }
   }).catch(() => {});
+  </script>
+  <script>
+    // Product Hunt launch: banner during launch week only, badge from launch onwards
+    (function () {
+      var now = Date.now();
+      var start = Date.UTC(2026, 11, 9, 8, 1);   // 9 Dec 2026, 08:01 UK
+      var end = Date.UTC(2026, 11, 17, 0, 0);    // after 16 Dec
+      var preview = /[?&]ph=preview/.test(location.search);
+      if ((now >= start && now < end) || preview) document.getElementById("ph-banner").hidden = false;
+      if (now >= start || preview) document.getElementById("ph-badge").hidden = false;
+    })();
   </script>
 </body>
 </html>
