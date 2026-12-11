@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your ATS stopped parsing LinkedIn. Now what? | LeadClip</title>
+  <meta name="description" content="Zoho Recruit, Vincere and others have dropped one-click LinkedIn profile parsing. Why it happened, your options now, and a low-risk sourcing workflow recruiters can use today." />
+  <link rel="canonical" href="https://leadclip.app/linkedin-parsing-removed" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <meta property="og:title" content="Your ATS stopped parsing LinkedIn. Now what?" />
+  <meta property="og:description" content="Why ATS vendors dropped LinkedIn parsing, your options now, and a low-risk sourcing workflow." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://leadclip.app/assets/demo-poster.jpg" />
+  <style>.cmp{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}.cmp th,.cmp td{border:1px solid #e5e7eb;padding:10px;text-align:left;vertical-align:top}.cmp th{background:#f8fafc}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your ATS stopped parsing LinkedIn. Now what?", "datePublished": "2026-12-11", "author": {"@type": "Person", "name": "Edward Kennedy"}, "publisher": {"@type": "Organization", "name": "LeadClip", "url": "https://leadclip.app/"}, "mainEntityOfPage": "https://leadclip.app/linkedin-parsing-removed"}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.png" alt="" />LeadClip</a>
+      <nav class="nav-links">
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a class="btn small" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal article">
+    <span class="kicker left">For recruiters · 11 December 2026 · Edward Kennedy</span>
+    <h1>Your ATS stopped parsing LinkedIn. Now what?</h1>
+    <p class="intro">If you used a button in your ATS to pull a candidate straight from their LinkedIn profile, there's a good chance it has stopped working, or quietly got worse.</p>
+
+    <h2>What changed</h2>
+    <ul>
+      <li><strong>Zoho Recruit</strong> announced that from 31 July 2025 its Resume Extractor would no longer parse candidate data directly from LinkedIn profiles. Its stated reason: under LinkedIn's platform policies, extracting profile data through browser extensions is not a supported method. It is moving to official LinkedIn integrations such as Recruiter System Connect instead.</li>
+      <li><strong>Vincere</strong> changed its Velocity Chrome extension in March 2026. It removed the "Re-crawl data" button "to ensure compliance with LinkedIn's policies" and moved to a new LinkedIn workflow where the form starts empty.</li>
+      <li><strong>Interseller</strong> went the same way back in January 2024, switching its extension from scraping profiles to parsing a downloaded resume PDF.</li>
+    </ul>
+    <p>The pattern is clear: the bigger vendors are stepping back from reading LinkedIn pages in the browser, and recruiters are left re-typing names, titles and companies.</p>
+
+    <h2>Why it's happening</h2>
+    <p>Three things have pushed vendors in this direction.</p>
+    <ol>
+      <li><strong>LinkedIn's terms.</strong> LinkedIn's User Agreement doesn't permit third-party tools to collect data from its pages. It doesn't approve any extension, and vendors with a large customer base have the most to lose from a dispute.</li>
+      <li><strong>Lawsuits.</strong> LinkedIn keeps taking data scrapers to court. In January 2026 it announced a federal lawsuit against Proxycurl, a well-known LinkedIn data provider.</li>
+      <li><strong>Extension scanning.</strong> In April 2026, BleepingComputer reported that LinkedIn's site checks for thousands of Chrome extensions when a page loads. Vendors whose extensions can be detected that way have a clear reason to rethink what they ship.</li>
+    </ol>
+    <p>None of this means every LinkedIn tool is about to disappear. It does mean the tools that bulk-collect profiles, or run in the background, carry the most risk, for the vendor and for your account.</p>
+
+    <h2>Your options now</h2>
+    <table class="cmp">
+      <tr><th>Option</th><th>Good for</th><th>The catch</th></tr>
+      <tr><td>Official integrations (LinkedIn Recruiter System Connect and similar)</td><td>Teams on LinkedIn Recruiter with a supported ATS</td><td>Needs Recruiter seats and a partner ATS; not every vendor has it yet</td></tr>
+      <tr><td>Resume or profile PDF</td><td>One candidate at a time, fully within LinkedIn's own features</td><td>Extra clicks per person; PDF parsing can garble titles and dates</td></tr>
+      <tr><td>Manual entry</td><td>Low volumes, zero risk</td><td>Slow, and copy-paste errors creep in</td></tr>
+      <tr><td>A tool that reads only the profile you're viewing, when you click</td><td>Building a shortlist as you source</td><td>Still a grey area under LinkedIn's terms; check how each tool works</td></tr>
+      <tr><td>Bulk scrapers and automation</td><td>Large lists fast</td><td>The highest risk of account restrictions; the category LinkedIn is pushing back on</td></tr>
+    </table>
+    <p>Whichever you choose, two habits help: save only what you need (name, current title, company, location, profile link), and keep the profile URL as your unique key so the same person never gets entered twice.</p>
+
+    <h2>A low-risk workflow you can use today</h2>
+    <p>This is the setup I'd suggest to any recruiter or small agency that has lost one-click parsing.</p>
+    <ol>
+      <li><strong>Keep a simple sourcing sheet</strong> in Google Sheets or Notion, separate from your ATS: Full name, First name, Last name, Title, Company, Location, LinkedIn URL, Date, Status, Notes.</li>
+      <li><strong>Source on LinkedIn as normal.</strong> When someone looks right, add them to the sheet then and there, one person at a time.</li>
+      <li><strong>Check the LinkedIn URL before adding anyone.</strong> If it's already in the sheet, you've found a duplicate. Sorting by URL or using a conditional-format rule makes this quick.</li>
+      <li><strong>Work the shortlist in the sheet.</strong> Use Status (Sourced, Contacted, Replied, Interviewing) and the first-name column for personal outreach.</li>
+      <li><strong>Import into your ATS in batches.</strong> Download a CSV and use your ATS's import tool. Separate first-name, last-name and company columns map cleanly onto candidate fields.</li>
+    </ol>
+    <p>It's not as slick as the old parsing button, but it keeps your data clean, keeps you in control of every candidate you add, and doesn't depend on anything LinkedIn might switch off.</p>
+
+    <div class="cta-box">
+      <p style="margin-top:0"><em>Disclosure: I build LeadClip, a Chrome and Edge extension that does steps 2 and 3 in one click: it saves the profile you're viewing to Google Sheets, Notion or HubSpot and warns you about duplicates. It reads only the profile you have open, when you click. The workflow above works perfectly well without it.</em></p>
+      <a class="btn" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem?utm_source=leadclip&amp;utm_medium=ats-parsing-article" target="_blank" rel="noopener">See LeadClip – free for 15 clips a month</a>
+    </div>
+
+    <p><em>Edward Kennedy is a CRM solutions architect and the maker of LeadClip.</em> See also: <a href="/for-recruiters">LeadClip for recruiters</a>.</p>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://help.zoho.com/portal/zh-tw/community/topic/upcoming-changes-to-linkedin-parsing-in-resume-extractor" target="_blank" rel="noopener">Zoho Recruit: Upcoming changes to LinkedIn parsing in Resume Extractor</a></li>
+      <li><a href="https://help.vincere.io/en/articles/14076464-vincere-platform-updates-velocity-chrome-extension-update" target="_blank" rel="noopener">Vincere: Velocity Chrome extension update, March 2026</a></li>
+      <li><a href="https://help.interseller.io/article/272-important-chrome-extension-update" target="_blank" rel="noopener">Interseller: Important Chrome extension update</a></li>
+      <li><a href="https://brightdata.com/blog/web-data/proxycurl-alternatives" target="_blank" rel="noopener">Bright Data: LinkedIn's lawsuit against Proxycurl (January 2026)</a></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/linkedin-secretely-scans-for-6-000-plus-chrome-extensions-collects-data" target="_blank" rel="noopener">BleepingComputer: LinkedIn secretly scans for 6,000+ Chrome extensions (April 2026)</a></li>
+    </ul>
+
+    <p class="fine" style="margin-top:32px">LinkedIn, LinkedIn Recruiter, Zoho Recruit, Vincere, Google Sheets, Notion and HubSpot are trademarks of their owners. LeadClip is an independent product, not affiliated with any of them.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <a class="brand small" href="/"><img src="/assets/logo.png" alt="" />LeadClip</a>
+        <div class="disclaimer">© 2026 LeadClip. An independent product, not affiliated with, endorsed by or sponsored by LinkedIn, Google, Notion, HubSpot or Microsoft.</div>
+      </div>
+      <div class="foot-links">
+        <a href="/for-recruiters">For recruiters</a>
+        <a href="/linkedin-parsing-removed">ATS parsing guide</a>
+        <a href="/surfe-alternative">vs Surfe</a>
+        <a href="/evaboot-alternative">vs Evaboot</a>
+        <a href="/linkedin-to-google-sheets">Guide</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/safety">Safety</a>
+        <a href="mailto:leadclipsupport@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
