@@ -50,7 +50,7 @@
         <a class="btn big" href="https://chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem" target="_blank" rel="noopener">Add to Chrome – it's free</a>
         <a class="btn ghost big" href="#how">See how it works</a>
       </div>
-      <p class="cta-note">Works in Chrome and Edge · 15 free clips every month · No credit card · Set up in 30 seconds</p>
+      <p class="cta-note">Works in Chrome and <a href="https://microsoftedge.microsoft.com/addons/detail/gicamhelmbggmmdajohgimdbicnhleff" target="_blank" rel="noopener">Edge</a> · 15 free clips every month · No credit card · Set up in 30 seconds</p>
       <p id="ph-badge" hidden style="margin-top:14px"><a href="https://www.producthunt.com/posts/leadclip?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_source=badge-leadclip" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1347726&amp;theme=light" alt="LeadClip on Product Hunt" width="250" height="54" style="width:250px;height:54px" /></a></p>
 
       <div class="browser">
@@ -275,5 +275,11 @@
       if (now >= start || preview) document.getElementById("ph-badge").hidden = false;
     })();
   </script>
+<script>
+/* Edge visitors: send store buttons to the Edge Add-ons store */
+(function(){try{if(!/\bEdg\//.test(navigator.userAgent))return;
+document.querySelectorAll('a[href*="chromewebstore.google.com/detail/dcmobmfcanclieokkkffndnefjagmhem"]').forEach(function(a){
+a.href="https://microsoftedge.microsoft.com/addons/detail/gicamhelmbggmmdajohgimdbicnhleff";a.textContent=a.textContent.replace("Add to Chrome","Add to Edge");});}catch(e){}})();
+</script>
 </body>
 </html>
